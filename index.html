@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>KasKita - Pencatatan Kas Real-Time</title>
-	<!-- Ikon untuk Tab Browser -->
-    <link rel="icon" type="image/png" sizes="192x192" href="icon.png">
+    <!-- Ikon untuk Tab Browser (Inline SVG Data URI agar selalu tampil) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2310b981'/%3E%3Cstop offset='100%25' stop-color='%23047857'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M18 22h28a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V26a4 4 0 0 1 4-4zm24 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4z' fill='%23fff'/%3E%3C/svg%3E">
     <!-- Ikon Shortcut khusus iPhone / iPad (iOS) -->
     <link rel="apple-touch-icon" sizes="180x180" href="icon.png">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -56,11 +56,16 @@
         <header class="sticky top-0 z-30 bg-white border-b border-slate-100 px-4 pt-4 pb-3 flex flex-col gap-1.5 shadow-sm">
             <div class="flex items-center justify-between">
                 <div class="flex items-center gap-2.5">
-                    <div class="w-10 h-10 rounded-xl overflow-hidden shadow-md shadow-emerald-950/15 border border-slate-200 shrink-0">
-                        <img src="icon.png" alt="Logo Kas Kita" class="w-full h-full object-cover">
+                    <!-- Logo Kas Kita (Selalu Terlihat & Tajam) -->
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 flex items-center justify-center shadow-md shadow-emerald-600/25 border border-emerald-400/30 shrink-0 relative overflow-hidden">
+                        <div class="absolute -right-2 -top-2 w-6 h-6 bg-white/15 rounded-full"></div>
+                        <svg viewBox="0 0 24 24" class="w-5 h-5 text-white relative z-10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/>
+                            <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>
+                        </svg>
                     </div>
                     <div>
-                        <h1 class="text-lg font-extrabold tracking-tight text-slate-800">KAS KITA</h1>
+                        <h1 class="text-lg font-extrabold tracking-tight text-slate-800 leading-tight">KAS KITA</h1>
                         <p id="sync-status" class="text-[10px] font-medium text-emerald-600 flex items-center gap-1">
                             <span class="w-2 h-2 rounded-full bg-amber-400 inline-block"></span>
                             Menghubungkan Server...
@@ -149,7 +154,7 @@
                     <div class="flex items-center justify-between mb-3">
                         <div>
                             <h4 class="text-xs font-bold text-slate-800">Tren Arus Kas</h4>
-                            <p class="text-[10px] text-slate-400">7 Hari Terakhir</p>
+                            <p id="chart-period-label" class="text-[10px] text-slate-400">7 Hari Terakhir</p>
                         </div>
                         <div class="flex gap-2.5 text-[10px] font-semibold">
                             <span class="flex items-center gap-1 text-emerald-600">
@@ -162,6 +167,21 @@
                     </div>
                     <div class="relative h-36 w-full">
                         <canvas id="cashflowChart"></canvas>
+                    </div>
+                    <!-- Tombol Filter Tampilan Grafik: Hari, Minggu, Bulan, Tahun -->
+                    <div class="grid grid-cols-4 gap-1.5 bg-slate-100 p-1 rounded-xl mt-3">
+                        <button id="chart-btn-hari" onclick="setChartPeriod('hari')" class="py-1.5 rounded-lg text-[11px] font-bold bg-white text-emerald-700 shadow-xs transition-all">
+                            Hari
+                        </button>
+                        <button id="chart-btn-minggu" onclick="setChartPeriod('minggu')" class="py-1.5 rounded-lg text-[11px] font-semibold text-slate-500 hover:text-slate-700 transition-all">
+                            Minggu
+                        </button>
+                        <button id="chart-btn-bulan" onclick="setChartPeriod('bulan')" class="py-1.5 rounded-lg text-[11px] font-semibold text-slate-500 hover:text-slate-700 transition-all">
+                            Bulan
+                        </button>
+                        <button id="chart-btn-tahun" onclick="setChartPeriod('tahun')" class="py-1.5 rounded-lg text-[11px] font-semibold text-slate-500 hover:text-slate-700 transition-all">
+                            Tahun
+                        </button>
                     </div>
                 </div>
 
@@ -430,6 +450,7 @@
         let notes = JSON.parse(localStorage.getItem('kaskita_notes')) || defaultNotes;
         let activeTab = 'beranda';
         let reportMode = '30d';
+        let chartPeriod = 'hari'; // 'hari' | 'minggu' | 'bulan' | 'tahun'
         let chartInstance = null;
 
         const categoriesMasuk = ['Penjualan', 'Jasa', 'Investasi', 'Modal', 'Lainnya'];
@@ -977,28 +998,47 @@
             showToast('Laporan CSV berhasil di-download!');
         }
 
+        function setChartPeriod(period) {
+            chartPeriod = period;
+            const periods = ['hari', 'minggu', 'bulan', 'tahun'];
+            const activeCls = 'py-1.5 rounded-lg text-[11px] font-bold bg-white text-emerald-700 shadow-xs transition-all';
+            const inactiveCls = 'py-1.5 rounded-lg text-[11px] font-semibold text-slate-500 hover:text-slate-700 transition-all';
+
+            periods.forEach(p => {
+                const btn = document.getElementById(`chart-btn-${p}`);
+                if (btn) btn.className = (p === period) ? activeCls : inactiveCls;
+            });
+
+            updateChart();
+        }
+
         function initChart() {
             const ctx = document.getElementById('cashflowChart').getContext('2d');
-            const last7Days = [];
-            for (let i = 6; i >= 0; i--) {
-                const d = new Date(); d.setDate(d.getDate() - i);
-                last7Days.push(d.toLocaleDateString('id-ID', { weekday: 'short' }));
-            }
-
             chartInstance = new Chart(ctx, {
                 type: 'line',
                 data: {
-                    labels: last7Days,
+                    labels: [],
                     datasets: [
-                        { label: 'Masuk', data: [1500000, 2200000, 1800000, 3200000, 1200000, 2800000, 4300000], borderColor: '#10b981', backgroundColor: 'rgba(16, 185, 129, 0.05)', fill: true, tension: 0.35, borderWidth: 2.2, pointRadius: 1.5 },
-                        { label: 'Keluar', data: [600000, 1100000, 850000, 1500000, 900000, 1250000, 1270000], borderColor: '#f43f5e', backgroundColor: 'rgba(244, 63, 94, 0.04)', fill: true, tension: 0.35, borderWidth: 2.2, pointRadius: 1.5 }
+                        { label: 'Masuk', data: [], borderColor: '#10b981', backgroundColor: 'rgba(16, 185, 129, 0.08)', fill: true, tension: 0.35, borderWidth: 2.2, pointRadius: 2.5, pointBackgroundColor: '#10b981' },
+                        { label: 'Keluar', data: [], borderColor: '#f43f5e', backgroundColor: 'rgba(244, 63, 94, 0.06)', fill: true, tension: 0.35, borderWidth: 2.2, pointRadius: 2.5, pointBackgroundColor: '#f43f5e' }
                     ]
                 },
                 options: {
-                    responsive: true, maintainAspectRatio: false,
-                    plugins: { legend: { display: false } },
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: { mode: 'index', intersect: false },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `${context.dataset.label}: Rp ${formatRupiah(context.parsed.y || 0)}`;
+                                }
+                            }
+                        }
+                    },
                     scales: {
-                        y: { display: false },
+                        y: { display: false, beginAtZero: true },
                         x: { grid: { display: false }, ticks: { font: { size: 9 }, color: '#94a3b8' } }
                     }
                 }
@@ -1008,23 +1048,127 @@
 
         function updateChart() {
             if (!chartInstance) return;
-            const last7Days = [];
-            const dMap = {};
-            for (let i = 6; i >= 0; i--) {
-                const d = new Date(); d.setDate(d.getDate() - i);
-                const dateKey = d.toISOString().slice(0, 10);
-                last7Days.push({ key: dateKey, label: d.toLocaleDateString('id-ID', { weekday: 'short' }) });
-                dMap[dateKey] = { masuk: 0, keluar: 0 };
+            const periodLabelEl = document.getElementById('chart-period-label');
+            const now = new Date();
+            let labels = [];
+            let masukData = [];
+            let keluarData = [];
+
+            if (chartPeriod === 'hari') {
+                if (periodLabelEl) periodLabelEl.textContent = '7 Hari Terakhir';
+                const buckets = [];
+                const dMap = {};
+                for (let i = 6; i >= 0; i--) {
+                    const d = new Date(now);
+                    d.setDate(d.getDate() - i);
+                    const y = d.getFullYear();
+                    const m = String(d.getMonth() + 1).padStart(2, '0');
+                    const day = String(d.getDate()).padStart(2, '0');
+                    const dateKey = `${y}-${m}-${day}`;
+                    buckets.push({
+                        key: dateKey,
+                        label: d.toLocaleDateString('id-ID', { weekday: 'short' })
+                    });
+                    dMap[dateKey] = { masuk: 0, keluar: 0 };
+                }
+
+                transactions.forEach(t => {
+                    const d = new Date(t.time);
+                    if (!isNaN(d.getTime())) {
+                        const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+                        if (dMap[key] !== undefined) {
+                            dMap[key][t.type] += t.amount;
+                        }
+                    }
+                });
+
+                labels = buckets.map(b => b.label);
+                masukData = buckets.map(b => dMap[b.key].masuk);
+                keluarData = buckets.map(b => dMap[b.key].keluar);
+
+            } else if (chartPeriod === 'minggu') {
+                if (periodLabelEl) periodLabelEl.textContent = '4 Minggu Terakhir';
+                const buckets = [];
+                for (let w = 3; w >= 0; w--) {
+                    const end = new Date(now.getFullYear(), now.getMonth(), now.getDate() - (w * 7), 23, 59, 59, 999);
+                    const start = new Date(end.getFullYear(), end.getMonth(), end.getDate() - 6, 0, 0, 0, 0);
+                    const label = `${start.getDate()}/${start.getMonth() + 1}-${end.getDate()}/${end.getMonth() + 1}`;
+                    buckets.push({ start, end, label, masuk: 0, keluar: 0 });
+                }
+
+                transactions.forEach(t => {
+                    const d = new Date(t.time);
+                    if (!isNaN(d.getTime())) {
+                        for (const b of buckets) {
+                            if (d >= b.start && d <= b.end) {
+                                b[t.type] += t.amount;
+                                break;
+                            }
+                        }
+                    }
+                });
+
+                labels = buckets.map(b => b.label);
+                masukData = buckets.map(b => b.masuk);
+                keluarData = buckets.map(b => b.keluar);
+
+            } else if (chartPeriod === 'bulan') {
+                if (periodLabelEl) periodLabelEl.textContent = '6 Bulan Terakhir';
+                const monthShort = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+                const buckets = [];
+                const mMap = {};
+
+                for (let i = 5; i >= 0; i--) {
+                    const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+                    const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+                    buckets.push({ key, label: monthShort[d.getMonth()] });
+                    mMap[key] = { masuk: 0, keluar: 0 };
+                }
+
+                transactions.forEach(t => {
+                    const d = new Date(t.time);
+                    if (!isNaN(d.getTime())) {
+                        const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+                        if (mMap[key] !== undefined) {
+                            mMap[key][t.type] += t.amount;
+                        }
+                    }
+                });
+
+                labels = buckets.map(b => b.label);
+                masukData = buckets.map(b => mMap[b.key].masuk);
+                keluarData = buckets.map(b => mMap[b.key].keluar);
+
+            } else if (chartPeriod === 'tahun') {
+                if (periodLabelEl) periodLabelEl.textContent = '5 Tahun Terakhir';
+                const currentYear = now.getFullYear();
+                const buckets = [];
+                const yMap = {};
+
+                for (let i = 4; i >= 0; i--) {
+                    const y = currentYear - i;
+                    buckets.push({ key: y, label: String(y) });
+                    yMap[y] = { masuk: 0, keluar: 0 };
+                }
+
+                transactions.forEach(t => {
+                    const d = new Date(t.time);
+                    if (!isNaN(d.getTime())) {
+                        const y = d.getFullYear();
+                        if (yMap[y] !== undefined) {
+                            yMap[y][t.type] += t.amount;
+                        }
+                    }
+                });
+
+                labels = buckets.map(b => b.label);
+                masukData = buckets.map(b => yMap[b.key].masuk);
+                keluarData = buckets.map(b => yMap[b.key].keluar);
             }
 
-            transactions.forEach(t => {
-                const tDate = t.time.slice(0, 10);
-                if (dMap[tDate] !== undefined) dMap[tDate][t.type] += t.amount;
-            });
-
-            chartInstance.data.labels = last7Days.map(d => d.label);
-            chartInstance.data.datasets[0].data = last7Days.map(d => dMap[d.key].masuk);
-            chartInstance.data.datasets[1].data = last7Days.map(d => dMap[d.key].keluar);
+            chartInstance.data.labels = labels;
+            chartInstance.data.datasets[0].data = masukData;
+            chartInstance.data.datasets[1].data = keluarData;
             chartInstance.update();
         }
     </script>
