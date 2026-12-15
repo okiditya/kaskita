@@ -45,6 +45,37 @@
             background-color: #cbd5e1;
             border-radius: 4px;
         }
+
+        /* Animasi Splash Screen */
+        @keyframes splashPop {
+            0% {
+                opacity: 0;
+                transform: scale(0.8) translateY(12px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        @keyframes splashProgress {
+            0% { width: 0%; }
+            60% { width: 75%; }
+            100% { width: 100%; }
+        }
+        .animate-splash-pop {
+            animation: splashPop 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .animate-splash-bar {
+            animation: splashProgress 1.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+        #splash-screen {
+            transition: opacity 0.45s ease, transform 0.45s ease;
+        }
+        #splash-screen.splash-hidden {
+            opacity: 0;
+            transform: scale(1.04);
+            pointer-events: none;
+        }
     </style>
 </head>
 <body class="flex justify-center min-h-screen bg-slate-100 antialiased overflow-x-hidden">
@@ -52,6 +83,39 @@
     <!-- Mobile Container -->
     <div id="app" class="relative w-full max-w-md bg-slate-50 min-h-screen shadow-2xl flex flex-col overflow-hidden border-x border-slate-200">
         
+        <!-- SPLASH SCREEN -->
+        <div id="splash-screen" class="fixed inset-0 z-[100] flex justify-center bg-slate-100">
+            <div class="w-full max-w-md h-full bg-gradient-to-br from-slate-900 via-emerald-950 to-emerald-900 text-white flex flex-col items-center justify-between px-6 py-12 relative overflow-hidden shadow-2xl">
+                <!-- Dekorasi Cahaya Latar -->
+                <div class="absolute -top-24 -right-24 w-64 h-64 bg-emerald-500/20 rounded-full blur-3xl"></div>
+                <div class="absolute -bottom-24 -left-24 w-64 h-64 bg-teal-400/20 rounded-full blur-3xl"></div>
+
+                <!-- Spacer Atas -->
+                <div class="h-6"></div>
+
+                <!-- Konten Tengah (Logo & Judul) -->
+                <div class="flex flex-col items-center text-center animate-splash-pop relative z-10">
+                    <div class="w-20 h-20 rounded-3xl bg-gradient-to-br from-emerald-400 via-emerald-500 to-teal-700 flex items-center justify-center shadow-2xl shadow-emerald-500/30 border border-emerald-300/30 mb-5 relative overflow-hidden">
+                        <div class="absolute -right-3 -top-3 w-12 h-12 bg-white/15 rounded-full"></div>
+                        <svg viewBox="0 0 24 24" class="w-10 h-10 text-white relative z-10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/>
+                            <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>
+                        </svg>
+                    </div>
+                    <h1 class="text-3xl font-extrabold tracking-tight text-white">KAS KITA</h1>
+                    <p class="text-xs font-medium text-emerald-300/90 mt-1.5 tracking-wide">Pencatatan Kas & Keuangan Real-Time</p>
+                </div>
+
+                <!-- Loading Bar & Versi Bawah -->
+                <div class="w-full max-w-[200px] flex flex-col items-center gap-3 relative z-10">
+                    <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+                        <div class="h-full bg-gradient-to-r from-emerald-400 to-teal-300 rounded-full animate-splash-bar"></div>
+                    </div>
+                    <p id="splash-status-text" class="text-[11px] font-medium text-emerald-200/70">Memuat data kas...</p>
+                </div>
+            </div>
+        </div>
+
         <!-- Header -->
         <header class="sticky top-0 z-30 bg-white border-b border-slate-100 px-4 pt-4 pb-3 flex flex-col gap-1.5 shadow-sm">
             <div class="flex items-center justify-between">
@@ -221,7 +285,13 @@
                             <h2 id="report-heading" class="text-sm font-extrabold text-slate-800">Laporan 1 Bulan Terakhir</h2>
                             <p id="report-period" class="text-[11px] text-slate-400">Periode 30 hari terakhir</p>
                         </div>
-                        <span id="report-badge" class="text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-full shrink-0">30 Hari</span>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <span id="report-badge" class="text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-full">30 Hari</span>
+                            <button onclick="shareReportToWhatsApp()" class="text-[11px] font-bold bg-emerald-600 hover:bg-emerald-700 text-white px-2.5 py-1.5 rounded-xl flex items-center gap-1 shadow-xs active:scale-95 transition-all" title="Bagikan laporan ke WhatsApp">
+                                <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+                                <span>Bagikan ke WA</span>
+                            </button>
+                        </div>
                     </div>
 
                     <!-- Switch Mode Laporan & Filter Bulan Kalender -->
@@ -452,9 +522,22 @@
         let reportMode = '30d';
         let chartPeriod = 'hari'; // 'hari' | 'minggu' | 'bulan' | 'tahun'
         let chartInstance = null;
+        let splashDismissed = false;
 
         const categoriesMasuk = ['Penjualan', 'Jasa', 'Investasi', 'Modal', 'Lainnya'];
         const categoriesKeluar = ['Operasional', 'Utilitas', 'Gaji', 'Inventaris', 'Transportasi', 'Konsumsi', 'Lainnya'];
+
+        function hideSplashScreen() {
+            if (splashDismissed) return;
+            splashDismissed = true;
+            const splash = document.getElementById('splash-screen');
+            if (splash) {
+                splash.classList.add('splash-hidden');
+                setTimeout(() => {
+                    splash.remove();
+                }, 460);
+            }
+        }
 
         document.addEventListener('DOMContentLoaded', () => {
             lucide.createIcons();
@@ -462,6 +545,9 @@
             refreshAllUI();
             initChart();
             initRealtimeSync();
+
+            // Tutup splash screen otomatis setelah 1.6 detik (atau segera setelah data Firebase tersambung)
+            setTimeout(hideSplashScreen, 1600);
         });
 
         function refreshAllUI() {
@@ -491,6 +577,9 @@
 
             kasRef.on('value', (snapshot) => {
                 const remote = snapshot.val();
+                const splashStatus = document.getElementById('splash-status-text');
+                if (splashStatus) splashStatus.textContent = 'Sinkronisasi berhasil!';
+
                 if (!remote) {
                     kasRef.set({
                         transactions,
@@ -515,6 +604,7 @@
                 }
 
                 refreshAllUI();
+                setTimeout(hideSplashScreen, 500);
             });
         }
 
@@ -642,7 +732,7 @@
             document.getElementById('total-keluar').textContent = `Rp ${formatRupiah(totalKeluar)}`;
         }
 
-        function renderReport() {
+        function getReportDataset() {
             const now = new Date();
             let filteredTx = [];
             let headingText = '';
@@ -698,7 +788,34 @@
                 else danaKeluar += t.amount;
             });
 
-            const sisaSaldo = danaMasuk - danaKeluar;
+            return {
+                filteredTx,
+                headingText,
+                periodText,
+                badgeText,
+                saldoLabelText,
+                subLabelText,
+                listTitleText,
+                danaMasuk,
+                danaKeluar,
+                sisaSaldo: danaMasuk - danaKeluar
+            };
+        }
+
+        function renderReport() {
+            const {
+                filteredTx,
+                headingText,
+                periodText,
+                badgeText,
+                saldoLabelText,
+                subLabelText,
+                listTitleText,
+                danaMasuk,
+                danaKeluar,
+                sisaSaldo
+            } = getReportDataset();
+
             document.getElementById('report-heading').textContent = headingText;
             document.getElementById('report-period').textContent = periodText;
             document.getElementById('report-badge').textContent = badgeText;
@@ -738,6 +855,47 @@
                 listEl.appendChild(row);
             });
             lucide.createIcons();
+        }
+
+        function shareReportToWhatsApp() {
+            const {
+                filteredTx,
+                headingText,
+                periodText,
+                danaMasuk,
+                danaKeluar,
+                sisaSaldo
+            } = getReportDataset();
+
+            let message = `*${headingText.toUpperCase()}*\n`;
+            message += `Periode: ${periodText}\n`;
+            message += `────────────────────\n`;
+            message += `🟢 Dana Masuk : Rp ${formatRupiah(danaMasuk)}\n`;
+            message += `🔴 Dana Keluar: Rp ${formatRupiah(danaKeluar)}\n`;
+            message += `💰 *Sisa Saldo : Rp ${formatRupiah(sisaSaldo)}*\n`;
+            message += `Total Transaksi: ${filteredTx.length}\n`;
+
+            if (filteredTx.length > 0) {
+                message += `\n*Rincian Transaksi:*\n`;
+                const maxItems = Math.min(filteredTx.length, 25);
+                for (let i = 0; i < maxItems; i++) {
+                    const t = filteredTx[i];
+                    const isMasuk = t.type === 'masuk';
+                    const d = new Date(t.time);
+                    const tgl = isNaN(d.getTime()) ? '' : d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short' });
+                    const sign = isMasuk ? '+' : '-';
+                    message += `${i + 1}. [${tgl}] ${t.desc} (${t.category}) : *${sign}Rp ${formatRupiah(t.amount)}*\n`;
+                }
+                if (filteredTx.length > maxItems) {
+                    message += `_...dan ${filteredTx.length - maxItems} transaksi lainnya._\n`;
+                }
+            }
+
+            message += `\n_Dikirim via KasKita_`;
+
+            const waUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+            showToast('Membuka WhatsApp...');
         }
 
         function renderAssets() {
