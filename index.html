@@ -36,7 +36,7 @@
             -webkit-tap-highlight-color: transparent;
         }
         .safe-bottom {
-            padding-bottom: env(safe-area-inset-bottom, 16px);
+            padding-bottom: calc(env(safe-area-inset-bottom, 10px) + 10px);
         }
         .custom-scrollbar::-webkit-scrollbar {
             width: 4px;
@@ -81,7 +81,7 @@
 <body class="flex justify-center min-h-screen bg-slate-100 antialiased overflow-x-hidden">
 
     <!-- Mobile Container -->
-    <div id="app" class="relative w-full max-w-md bg-slate-50 min-h-screen shadow-2xl flex flex-col overflow-hidden border-x border-slate-200">
+    <div id="app" class="relative w-full max-w-md bg-slate-50 min-h-screen shadow-2xl flex flex-col border-x border-slate-200">
         
         <!-- SPLASH SCREEN -->
         <div id="splash-screen" class="fixed inset-0 z-[100] flex justify-center bg-slate-100">
@@ -129,7 +129,10 @@
                         </svg>
                     </div>
                     <div>
-                        <h1 class="text-lg font-extrabold tracking-tight text-slate-800 leading-tight">KAS KITA</h1>
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                            <h1 class="text-lg font-extrabold tracking-tight text-slate-800 leading-tight">KAS KITA</h1>
+                            <span class="text-[9px] font-extrabold tracking-wide uppercase bg-emerald-100 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded-full">ARISAN MINGGU KE 2</span>
+                        </div>
                         <p id="sync-status" class="text-[10px] font-medium text-emerald-600 flex items-center gap-1">
                             <span class="w-2 h-2 rounded-full bg-amber-400 inline-block"></span>
                             Menghubungkan Server...
@@ -155,7 +158,7 @@
         </header>
 
         <!-- Main Content Area -->
-        <main class="flex-1 overflow-y-auto px-4 pb-28 pt-2 custom-scrollbar space-y-4">
+        <main class="flex-1 px-4 pb-28 pt-2 custom-scrollbar space-y-4">
 
             <!-- TAB 1: BERANDA -->
             <section id="view-beranda" class="space-y-4">
@@ -404,8 +407,8 @@
 
         </main>
 
-        <!-- Bottom Navigation Bar -->
-        <nav class="absolute bottom-0 left-0 right-0 bg-white border-t border-slate-100 py-2.5 px-3 flex justify-between items-center safe-bottom z-30 shadow-lg">
+        <!-- Bottom Navigation Bar (Selalu Tetap Terlihat Saat Scroll) -->
+        <nav class="fixed bottom-0 left-0 right-0 mx-auto max-w-md bg-white border-t border-slate-100 py-2.5 px-3 flex justify-between items-center safe-bottom z-40 shadow-[0_-4px_16px_rgba(15,23,42,0.06)]">
             <button id="nav-beranda" onclick="switchTab('beranda')" class="flex flex-col items-center gap-1 text-emerald-600 flex-1">
                 <i data-lucide="home" class="w-5 h-5"></i>
                 <span class="text-[10px] font-bold">Beranda</span>
@@ -458,7 +461,7 @@
 
                     <div>
                         <label class="block text-[11px] font-bold text-slate-500 mb-1">KETERANGAN / NAMA TRANSAKSI</label>
-                        <input type="text" id="form-desc" required placeholder="Contoh: Penjualan Produk, Pembelian ATK" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs text-slate-800 focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 outline-none">
+                        <input type="text" id="form-desc" required placeholder="Contoh: Iuran Rutin Anggota, Sewa Tenda, Perawatan Aset" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs text-slate-800 focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 outline-none">
                     </div>
 
                     <div class="grid grid-cols-2 gap-3">
@@ -498,12 +501,12 @@
         const kasRef = db.ref('kaskita/kas_utama');
 
         const defaultTransactions = [
-            { id: 1, type: 'masuk', desc: 'Pembayaran Invoice #204', amount: 2500000, category: 'Penjualan', time: '2026-12-14T09:42' },
+            { id: 1, type: 'masuk', desc: 'Iuran Rutin Bulanan', amount: 2500000, category: 'Iuran Rutin Anggota', time: '2026-12-14T09:42' },
             { id: 2, type: 'keluar', desc: 'Beli ATK & Operasional Kantor', amount: 450000, category: 'Operasional', time: '2026-12-14T08:15' },
-            { id: 3, type: 'masuk', desc: 'Pendapatan Jasa Konsultasi', amount: 1800000, category: 'Jasa', time: '2026-12-13T14:30' },
-            { id: 4, type: 'keluar', desc: 'Biaya Listrik & Internet', amount: 820000, category: 'Utilitas', time: '2026-12-13T10:15' },
-            { id: 5, type: 'masuk', desc: 'Penjualan Retail Toko', amount: 3200000, category: 'Penjualan', time: '2026-12-12T17:00' },
-            { id: 6, type: 'keluar', desc: 'Gaji Freelance Desainer', amount: 1500000, category: 'Gaji', time: '2026-12-11T11:00' }
+            { id: 3, type: 'masuk', desc: 'Sewa Tenda & Meja Acara', amount: 1800000, category: 'Sewa Tenda', time: '2026-12-13T14:30' },
+            { id: 4, type: 'keluar', desc: 'Perawatan Genset & Lampu', amount: 820000, category: 'Perawatan Aset', time: '2026-12-13T10:15' },
+            { id: 5, type: 'masuk', desc: 'Sumbangan Donatur', amount: 3200000, category: 'Sumbangan', time: '2026-12-12T17:00' },
+            { id: 6, type: 'keluar', desc: 'Transportasi Pengambilan Barang', amount: 1500000, category: 'Transportasi', time: '2026-12-11T11:00' }
         ];
 
         const defaultAssets = [
@@ -524,8 +527,25 @@
         let chartInstance = null;
         let splashDismissed = false;
 
-        const categoriesMasuk = ['Penjualan', 'Jasa', 'Investasi', 'Modal', 'Lainnya'];
-        const categoriesKeluar = ['Operasional', 'Utilitas', 'Gaji', 'Inventaris', 'Transportasi', 'Konsumsi', 'Lainnya'];
+        const categoriesMasuk = [
+            'Iuran Rutin Anggota',
+            'Sewa Tenda',
+            'Sewa Genset',
+            'Sewa Lampu',
+            'Sewa Meja',
+            'Sewa HT',
+            'Sumbangan',
+            'lain-lain'
+        ];
+
+        const categoriesKeluar = [
+            'Operasional',
+            'Inventaris Aset',
+            'Perawatan Aset',
+            'Transportasi',
+            'Dana Sosial',
+            'lainnya'
+        ];
 
         function hideSplashScreen() {
             if (splashDismissed) return;
