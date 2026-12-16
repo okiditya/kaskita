@@ -31,7 +31,7 @@
     <style>
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #f8fafc;
+            background-color: #f1f5f9;
             user-select: none;
             -webkit-tap-highlight-color: transparent;
         }
@@ -78,410 +78,420 @@
         }
     </style>
 </head>
-<body class="flex justify-center min-h-screen bg-slate-100 antialiased overflow-x-hidden">
+<body class="min-h-screen bg-slate-100 antialiased">
 
-    <!-- Mobile Container -->
-    <div id="app" class="relative w-full max-w-md bg-slate-50 min-h-screen shadow-2xl flex flex-col border-x border-slate-200">
-        
-        <!-- SPLASH SCREEN -->
-        <div id="splash-screen" class="fixed inset-0 z-[100] flex justify-center bg-slate-100">
-            <div class="w-full max-w-md h-full bg-gradient-to-br from-slate-900 via-emerald-950 to-emerald-900 text-white flex flex-col items-center justify-between px-6 py-12 relative overflow-hidden shadow-2xl">
-                <!-- Dekorasi Cahaya Latar -->
-                <div class="absolute -top-24 -right-24 w-64 h-64 bg-emerald-500/20 rounded-full blur-3xl"></div>
-                <div class="absolute -bottom-24 -left-24 w-64 h-64 bg-teal-400/20 rounded-full blur-3xl"></div>
+    <div class="w-full min-h-screen flex justify-center overflow-x-hidden">
+        <!-- Mobile Container -->
+        <div id="app" class="relative w-full max-w-md bg-slate-50 min-h-screen shadow-2xl flex flex-col border-x border-slate-200">
+            
+            <!-- SPLASH SCREEN -->
+            <div id="splash-screen" class="fixed inset-0 z-[100] flex justify-center bg-slate-100">
+                <div class="w-full max-w-md h-full bg-gradient-to-br from-slate-900 via-emerald-950 to-emerald-900 text-white flex flex-col items-center justify-between px-6 py-12 relative overflow-hidden shadow-2xl">
+                    <div class="absolute -top-24 -right-24 w-64 h-64 bg-emerald-500/20 rounded-full blur-3xl"></div>
+                    <div class="absolute -bottom-24 -left-24 w-64 h-64 bg-teal-400/20 rounded-full blur-3xl"></div>
 
-                <!-- Spacer Atas -->
-                <div class="h-6"></div>
+                    <div class="h-6"></div>
 
-                <!-- Konten Tengah (Logo & Judul) -->
-                <div class="flex flex-col items-center text-center animate-splash-pop relative z-10">
-                    <div class="w-20 h-20 rounded-3xl bg-gradient-to-br from-emerald-400 via-emerald-500 to-teal-700 flex items-center justify-center shadow-2xl shadow-emerald-500/30 border border-emerald-300/30 mb-5 relative overflow-hidden">
-                        <div class="absolute -right-3 -top-3 w-12 h-12 bg-white/15 rounded-full"></div>
-                        <svg viewBox="0 0 24 24" class="w-10 h-10 text-white relative z-10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/>
-                            <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>
-                        </svg>
+                    <div class="flex flex-col items-center text-center animate-splash-pop relative z-10">
+                        <div class="w-20 h-20 rounded-3xl bg-gradient-to-br from-emerald-400 via-emerald-500 to-teal-700 flex items-center justify-center shadow-2xl shadow-emerald-500/30 border border-emerald-300/30 mb-5 relative overflow-hidden">
+                            <div class="absolute -right-3 -top-3 w-12 h-12 bg-white/15 rounded-full"></div>
+                            <svg viewBox="0 0 24 24" class="w-10 h-10 text-white relative z-10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/>
+                                <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>
+                            </svg>
+                        </div>
+                        <h1 class="text-3xl font-extrabold tracking-tight text-white">KAS KITA</h1>
+                        <p class="text-xs font-medium text-emerald-300/90 mt-1.5 tracking-wide">Pencatatan Kas & Keuangan Real-Time</p>
                     </div>
-                    <h1 class="text-3xl font-extrabold tracking-tight text-white">KAS KITA</h1>
-                    <p class="text-xs font-medium text-emerald-300/90 mt-1.5 tracking-wide">Pencatatan Kas & Keuangan Real-Time</p>
-                </div>
 
-                <!-- Loading Bar & Versi Bawah -->
-                <div class="w-full max-w-[200px] flex flex-col items-center gap-3 relative z-10">
-                    <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
-                        <div class="h-full bg-gradient-to-r from-emerald-400 to-teal-300 rounded-full animate-splash-bar"></div>
+                    <div class="w-full max-w-[200px] flex flex-col items-center gap-3 relative z-10">
+                        <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-emerald-400 to-teal-300 rounded-full animate-splash-bar"></div>
+                        </div>
+                        <p id="splash-status-text" class="text-[11px] font-medium text-emerald-200/70">Memuat data kas...</p>
                     </div>
-                    <p id="splash-status-text" class="text-[11px] font-medium text-emerald-200/70">Memuat data kas...</p>
                 </div>
             </div>
-        </div>
 
-        <!-- Header -->
-        <header class="sticky top-0 z-30 bg-white border-b border-slate-100 px-4 pt-4 pb-3 flex flex-col gap-1.5 shadow-sm">
-            <div class="flex items-center justify-between">
-                <div class="flex items-center gap-2.5">
-                    <!-- Logo Kas Kita (Selalu Terlihat & Tajam) -->
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 flex items-center justify-center shadow-md shadow-emerald-600/25 border border-emerald-400/30 shrink-0 relative overflow-hidden">
-                        <div class="absolute -right-2 -top-2 w-6 h-6 bg-white/15 rounded-full"></div>
-                        <svg viewBox="0 0 24 24" class="w-5 h-5 text-white relative z-10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/>
-                            <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <div class="flex items-center gap-1.5 flex-wrap">
-                            <h1 class="text-lg font-extrabold tracking-tight text-slate-800 leading-tight">KAS KITA</h1>
-                            <span class="text-[9px] font-extrabold tracking-wide uppercase bg-emerald-100 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded-full">ARISAN MINGGU KE 2</span>
+            <!-- Header -->
+            <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-xs border-b border-slate-100 px-4 pt-3.5 pb-3 flex flex-col gap-2 shadow-xs">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 flex items-center justify-center shadow-md shadow-emerald-600/25 border border-emerald-400/30 shrink-0 relative overflow-hidden">
+                            <div class="absolute -right-2 -top-2 w-6 h-6 bg-white/15 rounded-full"></div>
+                            <svg viewBox="0 0 24 24" class="w-5 h-5 text-white relative z-10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/>
+                                <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>
+                            </svg>
                         </div>
-                        <p id="sync-status" class="text-[10px] font-medium text-emerald-600 flex items-center gap-1">
-                            <span class="w-2 h-2 rounded-full bg-amber-400 inline-block"></span>
-                            Menghubungkan Server...
-                        </p>
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <h1 class="text-base font-extrabold tracking-tight text-slate-800 leading-tight">KAS KITA</h1>
+                                <span class="text-[9px] font-extrabold tracking-wide uppercase bg-emerald-100 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded-full whitespace-nowrap">ARISAN MINGGU KE 2</span>
+                            </div>
+                            <p id="sync-status" class="text-[10px] font-medium text-emerald-600 flex items-center gap-1 truncate mt-0.5">
+                                <span class="w-2 h-2 rounded-full bg-amber-400 inline-block shrink-0"></span>
+                                Menghubungkan Server...
+                            </p>
+                        </div>
                     </div>
-                </div>
-                <div class="flex items-center gap-2">
-                    <button onclick="toggleNotification()" class="p-2 bg-slate-50 hover:bg-slate-100 rounded-full text-slate-600 relative">
+                    <button type="button" onclick="toggleNotification()" class="p-2 bg-slate-50 hover:bg-slate-100 rounded-full text-slate-600 relative shrink-0" aria-label="Notifikasi">
                         <i data-lucide="bell" class="w-5 h-5"></i>
                         <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-rose-500 rounded-full"></span>
                     </button>
                 </div>
-            </div>
-            <div class="flex items-center justify-between mt-1">
-                <div>
-                    <p id="current-date" class="text-xs text-slate-400">Hari ini, 14 Des 2026</p>
+
+                <div class="flex items-center justify-between gap-2 pt-0.5">
+                    <p id="current-date" class="text-xs text-slate-400 font-medium">Hari ini, 14 Des 2026</p>
+                    <button type="button" onclick="exportData()" class="text-xs font-semibold text-emerald-600 bg-emerald-50 hover:bg-emerald-100 px-2.5 py-1.5 rounded-lg flex items-center gap-1 active:scale-95 transition-all shrink-0">
+                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                        <span>Export Excel</span>
+                    </button>
                 </div>
-                <button onclick="exportData()" class="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2.5 py-1.5 rounded-lg flex items-center gap-1 active:scale-95 transition-all">
-                    <i data-lucide="download" class="w-3.5 h-3.5"></i>
-                    Export Excel
-                </button>
-            </div>
-        </header>
+            </header>
 
-        <!-- Main Content Area -->
-        <main class="flex-1 px-4 pb-28 pt-2 custom-scrollbar space-y-4">
+            <!-- Main Content Area -->
+            <main class="flex-1 px-4 pb-28 pt-3 custom-scrollbar space-y-4">
 
-            <!-- TAB 1: BERANDA -->
-            <section id="view-beranda" class="space-y-4">
-                <!-- Card Total Saldo -->
-                <div class="relative bg-gradient-to-br from-slate-900 via-emerald-950 to-emerald-900 text-white rounded-2xl p-5 shadow-xl overflow-hidden">
-                    <div class="absolute -right-10 -bottom-10 w-36 h-36 bg-emerald-500 rounded-full opacity-10 blur-xl"></div>
-                    <div class="absolute -left-10 -top-10 w-32 h-32 bg-teal-400 rounded-full opacity-10 blur-xl"></div>
+                <!-- TAB 1: BERANDA -->
+                <section id="view-beranda" class="space-y-4">
+                    <div class="relative bg-gradient-to-br from-slate-900 via-emerald-950 to-emerald-900 text-white rounded-2xl p-5 shadow-xl overflow-hidden">
+                        <div class="absolute -right-10 -bottom-10 w-36 h-36 bg-emerald-500 rounded-full opacity-10 blur-xl"></div>
+                        <div class="absolute -left-10 -top-10 w-32 h-32 bg-teal-400 rounded-full opacity-10 blur-xl"></div>
 
-                    <div class="flex items-center justify-between opacity-80">
-                        <span class="text-xs font-medium tracking-wide">TOTAL SALDO KAS</span>
-                        <span class="text-[10px] bg-white/15 px-2 py-0.5 rounded-full flex items-center gap-1 backdrop-blur-sm">
-                            <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full"></span> Real-time
+                        <div class="flex items-center justify-between opacity-80">
+                            <span class="text-xs font-medium tracking-wide">TOTAL SALDO KAS</span>
+                            <span class="text-[10px] bg-white/15 px-2 py-0.5 rounded-full flex items-center gap-1 backdrop-blur-sm">
+                                <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full"></span> Real-time
+                            </span>
+                        </div>
+                        <div class="mt-1.5 flex items-baseline gap-1">
+                            <span class="text-lg font-bold text-emerald-400">Rp</span>
+                            <h3 id="total-saldo" class="text-2xl font-extrabold tracking-tight">0</h3>
+                        </div>
+
+                        <div class="h-px bg-white/10 my-3.5"></div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <div class="flex items-center gap-1 text-[11px] text-emerald-300 font-medium">
+                                    <i data-lucide="arrow-down-left" class="w-3.5 h-3.5 text-emerald-400"></i>
+                                    <span>KAS MASUK</span>
+                                </div>
+                                <p class="text-white/60 text-[10px]">Total Keseluruhan</p>
+                                <p class="text-sm font-bold text-emerald-400 mt-0.5" id="total-masuk">Rp 0</p>
+                            </div>
+                            <div class="border-l border-white/10 pl-4">
+                                <div class="flex items-center gap-1 text-[11px] text-rose-300 font-medium">
+                                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-rose-400"></i>
+                                    <span>KAS KELUAR</span>
+                                </div>
+                                <p class="text-white/60 text-[10px]">Total Keseluruhan</p>
+                                <p class="text-sm font-bold text-rose-400 mt-0.5" id="total-keluar">Rp 0</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Info Arisan Selanjutnya (Sabtu malam sebelum hari Minggu ke-2 setiap bulan) -->
+                    <div class="bg-white rounded-2xl p-3.5 border border-emerald-100 shadow-xs flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-200/70 flex items-center justify-center shrink-0">
+                                <i data-lucide="calendar-heart" class="w-5 h-5"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <p class="text-[10px] font-extrabold uppercase tracking-wide text-emerald-700">Arisan Selanjutnya</p>
+                                <h4 id="next-arisan-date" class="text-xs font-extrabold text-slate-800 truncate mt-0.5">Sabtu, 9 Jan 2027</h4>
+                                <p id="next-arisan-note" class="text-[10px] text-slate-500 truncate mt-0.5">Sabtu Malam (Malam Minggu ke-2) • Pukul 19.30 WIB</p>
+                            </div>
+                        </div>
+                        <span id="next-arisan-countdown" class="text-[10px] font-extrabold bg-emerald-600 text-white px-2.5 py-1 rounded-full shrink-0 whitespace-nowrap">
+                            - Hari lagi
                         </span>
                     </div>
-                    <div class="mt-1.5 flex items-baseline gap-1">
-                        <span class="text-lg font-bold text-emerald-400">Rp</span>
-                        <h3 id="total-saldo" class="text-2xl font-extrabold tracking-tight">0</h3>
-                    </div>
 
-                    <div class="h-px bg-white/10 my-3.5"></div>
-
-                    <div class="grid grid-cols-2 gap-4">
-                        <div>
-                            <div class="flex items-center gap-1 text-[11px] text-emerald-300 font-medium">
-                                <i data-lucide="arrow-down-left" class="w-3.5 h-3.5 text-emerald-400"></i>
-                                <span>KAS MASUK</span>
+                    <!-- Quick Action Buttons -->
+                    <div class="grid grid-cols-2 gap-3">
+                        <button type="button" onclick="openModal('masuk')" class="flex items-center justify-center gap-2 py-3.5 px-4 bg-emerald-600 text-white font-bold text-sm rounded-xl shadow-lg shadow-emerald-600/20 active:scale-95 transition-all">
+                            <div class="w-6 h-6 bg-white/20 rounded-lg flex items-center justify-center">
+                                <i data-lucide="plus" class="w-4 h-4"></i>
                             </div>
-                            <p class="text-white/60 text-[10px]">Bulan Ini</p>
-                            <p class="text-sm font-bold text-emerald-400 mt-0.5" id="total-masuk">Rp 0</p>
-                        </div>
-                        <div class="border-l border-white/10 pl-4">
-                            <div class="flex items-center gap-1 text-[11px] text-rose-300 font-medium">
-                                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-rose-400"></i>
-                                <span>KAS KELUAR</span>
+                            <span>+ Kas Masuk</span>
+                        </button>
+                        <button type="button" onclick="openModal('keluar')" class="flex items-center justify-center gap-2 py-3.5 px-4 bg-rose-500 text-white font-bold text-sm rounded-xl shadow-lg shadow-rose-500/20 active:scale-95 transition-all">
+                            <div class="w-6 h-6 bg-white/20 rounded-lg flex items-center justify-center">
+                                <i data-lucide="minus" class="w-4 h-4"></i>
                             </div>
-                            <p class="text-white/60 text-[10px]">Bulan Ini</p>
-                            <p class="text-sm font-bold text-rose-400 mt-0.5" id="total-keluar">Rp 0</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Quick Action Buttons -->
-                <div class="grid grid-cols-2 gap-3">
-                    <button onclick="openModal('masuk')" class="flex items-center justify-center gap-2 py-3.5 px-4 bg-emerald-600 text-white font-bold text-sm rounded-xl shadow-lg shadow-emerald-600/20 active:scale-95 transition-all">
-                        <div class="w-6 h-6 bg-white/20 rounded-lg flex items-center justify-center">
-                            <i data-lucide="plus" class="w-4 h-4"></i>
-                        </div>
-                        <span>+ Kas Masuk</span>
-                    </button>
-                    <button onclick="openModal('keluar')" class="flex items-center justify-center gap-2 py-3.5 px-4 bg-rose-500 text-white font-bold text-sm rounded-xl shadow-lg shadow-rose-500/20 active:scale-95 transition-all">
-                        <div class="w-6 h-6 bg-white/20 rounded-lg flex items-center justify-center">
-                            <i data-lucide="minus" class="w-4 h-4"></i>
-                        </div>
-                        <span>- Kas Keluar</span>
-                    </button>
-                </div>
-
-                <!-- Chart Section -->
-                <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm">
-                    <div class="flex items-center justify-between mb-3">
-                        <div>
-                            <h4 class="text-xs font-bold text-slate-800">Tren Arus Kas</h4>
-                            <p id="chart-period-label" class="text-[10px] text-slate-400">7 Hari Terakhir</p>
-                        </div>
-                        <div class="flex gap-2.5 text-[10px] font-semibold">
-                            <span class="flex items-center gap-1 text-emerald-600">
-                                <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Masuk
-                            </span>
-                            <span class="flex items-center gap-1 text-rose-500">
-                                <span class="w-2 h-2 rounded-full bg-rose-500"></span> Keluar
-                            </span>
-                        </div>
-                    </div>
-                    <div class="relative h-36 w-full">
-                        <canvas id="cashflowChart"></canvas>
-                    </div>
-                    <!-- Tombol Filter Tampilan Grafik: Hari, Minggu, Bulan, Tahun -->
-                    <div class="grid grid-cols-4 gap-1.5 bg-slate-100 p-1 rounded-xl mt-3">
-                        <button id="chart-btn-hari" onclick="setChartPeriod('hari')" class="py-1.5 rounded-lg text-[11px] font-bold bg-white text-emerald-700 shadow-xs transition-all">
-                            Hari
-                        </button>
-                        <button id="chart-btn-minggu" onclick="setChartPeriod('minggu')" class="py-1.5 rounded-lg text-[11px] font-semibold text-slate-500 hover:text-slate-700 transition-all">
-                            Minggu
-                        </button>
-                        <button id="chart-btn-bulan" onclick="setChartPeriod('bulan')" class="py-1.5 rounded-lg text-[11px] font-semibold text-slate-500 hover:text-slate-700 transition-all">
-                            Bulan
-                        </button>
-                        <button id="chart-btn-tahun" onclick="setChartPeriod('tahun')" class="py-1.5 rounded-lg text-[11px] font-semibold text-slate-500 hover:text-slate-700 transition-all">
-                            Tahun
+                            <span>- Kas Keluar</span>
                         </button>
                     </div>
-                </div>
 
-                <!-- Transaction List Section -->
-                <div>
-                    <div class="flex items-center justify-between mb-2.5">
-                        <h4 class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                            <i data-lucide="history" class="w-4 h-4 text-emerald-600"></i>
-                            Riwayat Kas Terbaru
-                        </h4>
-                        <span id="tx-count" class="text-[10px] bg-slate-100 text-slate-500 font-bold px-2 py-0.5 rounded-full">0 Transaksi</span>
-                    </div>
-
-                    <!-- Search & Quick Filter -->
-                    <div class="flex gap-2 mb-3">
-                        <div class="relative flex-1">
-                            <i data-lucide="search" class="absolute left-3 top-2.5 w-3.5 h-3.5 text-slate-400"></i>
-                            <input type="text" id="search-tx" oninput="renderTransactions()" placeholder="Cari transaksi..." class="w-full bg-white border border-slate-200 rounded-lg pl-8 pr-3 py-1.5 text-xs focus:outline-none focus:ring-1 focus:ring-emerald-500">
+                    <!-- Chart Section -->
+                    <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm">
+                        <div class="flex items-center justify-between mb-3">
+                            <div>
+                                <h4 class="text-xs font-bold text-slate-800">Tren Arus Kas</h4>
+                                <p id="chart-period-label" class="text-[10px] text-slate-400">7 Hari Terakhir</p>
+                            </div>
+                            <div class="flex gap-2.5 text-[10px] font-semibold">
+                                <span class="flex items-center gap-1 text-emerald-600">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Masuk
+                                </span>
+                                <span class="flex items-center gap-1 text-rose-500">
+                                    <span class="w-2 h-2 rounded-full bg-rose-500"></span> Keluar
+                                </span>
+                            </div>
                         </div>
-                        <select id="filter-type" onchange="renderTransactions()" class="bg-white border border-slate-200 rounded-lg px-2 py-1.5 text-xs text-slate-600 font-medium focus:outline-none focus:ring-1 focus:ring-emerald-500">
-                            <option value="semua">Semua</option>
-                            <option value="masuk">Kas Masuk</option>
-                            <option value="keluar">Kas Keluar</option>
-                        </select>
-                    </div>
-
-                    <!-- Transactions Container -->
-                    <div id="transaction-list" class="space-y-2"></div>
-                </div>
-            </section>
-
-            <!-- TAB 2: LAPORAN -->
-            <section id="view-laporan" class="hidden space-y-4">
-                <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm space-y-3">
-                    <div class="flex items-center justify-between gap-2">
-                        <div>
-                            <h2 id="report-heading" class="text-sm font-extrabold text-slate-800">Laporan 1 Bulan Terakhir</h2>
-                            <p id="report-period" class="text-[11px] text-slate-400">Periode 30 hari terakhir</p>
+                        <div class="relative h-36 w-full">
+                            <canvas id="cashflowChart"></canvas>
                         </div>
-                        <div class="flex items-center gap-1.5 shrink-0">
-                            <span id="report-badge" class="text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-full">30 Hari</span>
-                            <button onclick="shareReportToWhatsApp()" class="text-[11px] font-bold bg-emerald-600 hover:bg-emerald-700 text-white px-2.5 py-1.5 rounded-xl flex items-center gap-1 shadow-xs active:scale-95 transition-all" title="Bagikan laporan ke WhatsApp">
-                                <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
-                                <span>Bagikan ke WA</span>
+                        <div class="grid grid-cols-4 gap-1.5 bg-slate-100 p-1 rounded-xl mt-3">
+                            <button type="button" id="chart-btn-hari" onclick="setChartPeriod('hari')" class="py-1.5 rounded-lg text-[11px] font-bold bg-white text-emerald-700 shadow-xs transition-all">
+                                Hari
+                            </button>
+                            <button type="button" id="chart-btn-minggu" onclick="setChartPeriod('minggu')" class="py-1.5 rounded-lg text-[11px] font-semibold text-slate-500 hover:text-slate-700 transition-all">
+                                Minggu
+                            </button>
+                            <button type="button" id="chart-btn-bulan" onclick="setChartPeriod('bulan')" class="py-1.5 rounded-lg text-[11px] font-semibold text-slate-500 hover:text-slate-700 transition-all">
+                                Bulan
+                            </button>
+                            <button type="button" id="chart-btn-tahun" onclick="setChartPeriod('tahun')" class="py-1.5 rounded-lg text-[11px] font-semibold text-slate-500 hover:text-slate-700 transition-all">
+                                Tahun
                             </button>
                         </div>
                     </div>
 
-                    <!-- Switch Mode Laporan & Filter Bulan Kalender -->
-                    <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl">
-                        <button id="btn-mode-30d" onclick="setReportMode('30d')" class="py-1.5 px-2 rounded-lg text-[11px] font-bold bg-white text-slate-800 shadow-xs transition-all">
-                            1 Bulan Terakhir
-                        </button>
-                        <button id="btn-mode-bulan" onclick="setReportMode('bulan')" class="py-1.5 px-2 rounded-lg text-[11px] font-semibold text-slate-500 hover:text-slate-700 transition-all">
-                            Bulan Kalender
-                        </button>
-                    </div>
-
-                    <div id="calendar-month-wrapper" class="hidden">
-                        <label for="report-month-select" class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Pilih Bulan Kalender</label>
-                        <select id="report-month-select" onchange="renderReport()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-800 focus:bg-white focus:border-emerald-500 outline-none"></select>
-                    </div>
-
-                    <!-- Sisa Saldo -->
-                    <div class="bg-gradient-to-br from-slate-900 via-emerald-950 to-emerald-900 text-white rounded-xl p-4 shadow-md">
-                        <p id="report-saldo-label" class="text-[11px] font-medium text-emerald-200 uppercase tracking-wide">Sisa Saldo (1 Bulan Terakhir)</p>
-                        <div class="mt-1 flex items-baseline gap-1">
-                            <span class="text-sm font-bold text-emerald-400">Rp</span>
-                            <h3 id="report-sisa-saldo" class="text-2xl font-extrabold tracking-tight">0</h3>
+                    <!-- Transaction List Section -->
+                    <div>
+                        <div class="flex items-center justify-between mb-2.5">
+                            <h4 class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                                <i data-lucide="history" class="w-4 h-4 text-emerald-600"></i>
+                                Riwayat Kas Terbaru
+                            </h4>
+                            <span id="tx-count" class="text-[10px] bg-slate-100 text-slate-500 font-bold px-2 py-0.5 rounded-full">0 Transaksi</span>
                         </div>
-                        <p id="report-tx-summary" class="text-[10px] text-white/70 mt-1">0 transaksi tercatat</p>
-                    </div>
 
-                    <!-- Dana Masuk & Dana Keluar -->
-                    <div class="grid grid-cols-2 gap-3">
-                        <div class="bg-emerald-50/70 border border-emerald-100 rounded-xl p-3.5">
-                            <div class="flex items-center gap-1.5 text-emerald-700 text-[11px] font-bold">
-                                <i data-lucide="arrow-down-left" class="w-4 h-4 text-emerald-600"></i>
-                                <span>DANA MASUK</span>
+                        <div class="flex gap-2 mb-3">
+                            <div class="relative flex-1">
+                                <i data-lucide="search" class="absolute left-3 top-2.5 w-3.5 h-3.5 text-slate-400"></i>
+                                <input type="text" id="search-tx" oninput="renderTransactions()" placeholder="Cari transaksi..." class="w-full bg-white border border-slate-200 rounded-lg pl-8 pr-3 py-1.5 text-xs focus:outline-none focus:ring-1 focus:ring-emerald-500">
                             </div>
-                            <p id="report-masuk-sub" class="text-[10px] text-emerald-600/80 mt-0.5">1 Bulan Terakhir</p>
-                            <p id="report-dana-masuk" class="text-sm font-extrabold text-emerald-700 mt-1.5">Rp 0</p>
+                            <select id="filter-type" onchange="renderTransactions()" class="bg-white border border-slate-200 rounded-lg px-2 py-1.5 text-xs text-slate-600 font-medium focus:outline-none focus:ring-1 focus:ring-emerald-500">
+                                <option value="semua">Semua</option>
+                                <option value="masuk">Kas Masuk</option>
+                                <option value="keluar">Kas Keluar</option>
+                            </select>
                         </div>
-                        <div class="bg-rose-50/70 border border-rose-100 rounded-xl p-3.5">
-                            <div class="flex items-center gap-1.5 text-rose-700 text-[11px] font-bold">
-                                <i data-lucide="arrow-up-right" class="w-4 h-4 text-rose-600"></i>
-                                <span>DANA KELUAR</span>
+
+                        <div id="transaction-list" class="space-y-2"></div>
+                    </div>
+                </section>
+
+                <!-- TAB 2: LAPORAN -->
+                <section id="view-laporan" class="hidden space-y-4">
+                    <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <div>
+                                <h2 id="report-heading" class="text-sm font-extrabold text-slate-800">Laporan 1 Bulan Terakhir</h2>
+                                <p id="report-period" class="text-[11px] text-slate-400">Periode 30 hari terakhir</p>
                             </div>
-                            <p id="report-keluar-sub" class="text-[10px] text-rose-600/80 mt-0.5">1 Bulan Terakhir</p>
-                            <p id="report-dana-keluar" class="text-sm font-extrabold text-rose-700 mt-1.5">Rp 0</p>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <span id="report-badge" class="text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-full">30 Hari</span>
+                                <button type="button" onclick="shareReportToWhatsApp()" class="text-[11px] font-bold bg-emerald-600 hover:bg-emerald-700 text-white px-2.5 py-1.5 rounded-xl flex items-center gap-1 shadow-xs active:scale-95 transition-all" title="Bagikan laporan ke WhatsApp">
+                                    <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+                                    <span>Bagikan ke WA</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl">
+                            <button type="button" id="btn-mode-30d" onclick="setReportMode('30d')" class="py-1.5 px-2 rounded-lg text-[11px] font-bold bg-white text-slate-800 shadow-xs transition-all">
+                                1 Bulan Terakhir
+                            </button>
+                            <button type="button" id="btn-mode-bulan" onclick="setReportMode('bulan')" class="py-1.5 px-2 rounded-lg text-[11px] font-semibold text-slate-500 hover:text-slate-700 transition-all">
+                                Bulan Kalender
+                            </button>
+                        </div>
+
+                        <div id="calendar-month-wrapper" class="hidden">
+                            <label for="report-month-select" class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Pilih Bulan Kalender</label>
+                            <select id="report-month-select" onchange="renderReport()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-800 focus:bg-white focus:border-emerald-500 outline-none"></select>
+                        </div>
+
+                        <div class="bg-gradient-to-br from-slate-900 via-emerald-950 to-emerald-900 text-white rounded-xl p-4 shadow-md space-y-3">
+                            <div>
+                                <p id="report-saldo-label" class="text-[11px] font-medium text-emerald-200 uppercase tracking-wide">Sisa Saldo (1 Bulan Terakhir)</p>
+                                <div class="mt-1 flex items-baseline gap-1">
+                                    <span class="text-sm font-bold text-emerald-400">Rp</span>
+                                    <h3 id="report-sisa-saldo" class="text-2xl font-extrabold tracking-tight">0</h3>
+                                </div>
+                                <p id="report-tx-summary" class="text-[10px] text-white/70 mt-1">0 transaksi tercatat</p>
+                            </div>
+
+                            <div class="pt-2.5 border-t border-white/15 flex items-center justify-between gap-2">
+                                <span class="text-[11px] font-semibold text-emerald-200">Sisa Saldo Kas Keseluruhan</span>
+                                <span id="report-overall-saldo" class="text-xs font-extrabold text-emerald-300">Rp 0</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="bg-emerald-50/70 border border-emerald-100 rounded-xl p-3.5">
+                                <div class="flex items-center gap-1.5 text-emerald-700 text-[11px] font-bold">
+                                    <i data-lucide="arrow-down-left" class="w-4 h-4 text-emerald-600"></i>
+                                    <span>DANA MASUK</span>
+                                </div>
+                                <p id="report-masuk-sub" class="text-[10px] text-emerald-600/80 mt-0.5">1 Bulan Terakhir</p>
+                                <p id="report-dana-masuk" class="text-sm font-extrabold text-emerald-700 mt-1.5">Rp 0</p>
+                            </div>
+                            <div class="bg-rose-50/70 border border-rose-100 rounded-xl p-3.5">
+                                <div class="flex items-center gap-1.5 text-rose-700 text-[11px] font-bold">
+                                    <i data-lucide="arrow-up-right" class="w-4 h-4 text-rose-600"></i>
+                                    <span>DANA KELUAR</span>
+                                </div>
+                                <p id="report-keluar-sub" class="text-[10px] text-rose-600/80 mt-0.5">1 Bulan Terakhir</p>
+                                <p id="report-dana-keluar" class="text-sm font-extrabold text-rose-700 mt-1.5">Rp 0</p>
+                            </div>
                         </div>
                     </div>
-                </div>
 
-                <!-- Daftar Transaksi Periode Terpilih -->
-                <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm space-y-2.5">
-                    <div class="flex items-center justify-between">
-                        <h3 id="report-list-title" class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                            <i data-lucide="file-spreadsheet" class="w-4 h-4 text-emerald-600"></i>
-                            Rincian Transaksi
-                        </h3>
-                        <span id="report-list-count" class="text-[10px] font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">0 Item</span>
+                    <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <h3 id="report-list-title" class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                                <i data-lucide="file-spreadsheet" class="w-4 h-4 text-emerald-600"></i>
+                                Rincian Transaksi
+                            </h3>
+                            <span id="report-list-count" class="text-[10px] font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">0 Item</span>
+                        </div>
+                        <div id="report-tx-list" class="space-y-2"></div>
                     </div>
-                    <div id="report-tx-list" class="space-y-2"></div>
-                </div>
-            </section>
+                </section>
 
-            <!-- TAB 3: ASET -->
-            <section id="view-aset" class="hidden space-y-4">
-                <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm space-y-3">
-                    <div class="flex items-center justify-between">
+                <!-- TAB 3: ASET -->
+                <section id="view-aset" class="hidden space-y-4">
+                    <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h2 class="text-sm font-extrabold text-slate-800">Daftar Aset</h2>
+                                <p class="text-[11px] text-slate-400">Kelola nilai aset & perlengkapan kas</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-[10px] text-slate-400 block">Total Nilai Aset</span>
+                                <span id="total-aset-nilai" class="text-sm font-extrabold text-emerald-600">Rp 0</span>
+                            </div>
+                        </div>
+
+                        <form id="aset-form" onsubmit="handleAddAsset(event)" class="space-y-2.5 pt-1">
+                            <input type="text" id="aset-name" required placeholder="Nama aset (misal: Kas Tunai, Rekening Bank, Peralatan)" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-slate-800 focus:bg-white focus:border-emerald-500 outline-none">
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <input type="text" id="aset-group" placeholder="Jenis (misal: Kas/Bank, Inventaris)" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-800 focus:bg-white focus:border-emerald-500 outline-none">
+                                <input type="number" id="aset-value" required min="0" placeholder="Nilai (Rp)" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 focus:bg-white focus:border-emerald-500 outline-none">
+                            </div>
+                            <button type="submit" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl transition-all active:scale-95">
+                                + Tambah Aset
+                            </button>
+                        </form>
+                    </div>
+
+                    <div id="aset-list" class="space-y-2"></div>
+                </section>
+
+                <!-- TAB 4: CATATAN -->
+                <section id="view-catatan" class="hidden space-y-4">
+                    <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm space-y-3">
                         <div>
-                            <h2 class="text-sm font-extrabold text-slate-800">Daftar Aset</h2>
-                            <p class="text-[11px] text-slate-400">Kelola nilai aset & perlengkapan kas</p>
+                            <h2 class="text-sm font-extrabold text-slate-800">Catatan Kas</h2>
+                            <p class="text-[11px] text-slate-400">Simpan catatan penting, kesepakatan, atau pengingat</p>
                         </div>
-                        <div class="text-right">
-                            <span class="text-[10px] text-slate-400 block">Total Nilai Aset</span>
-                            <span id="total-aset-nilai" class="text-sm font-extrabold text-emerald-600">Rp 0</span>
-                        </div>
+
+                        <form id="note-form" onsubmit="handleAddNote(event)" class="space-y-2.5">
+                            <input type="text" id="note-title" required placeholder="Judul catatan..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs font-semibold text-slate-800 focus:bg-white focus:border-emerald-500 outline-none">
+                            <textarea id="note-body" rows="3" required placeholder="Tulis isi catatan di sini..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-slate-800 focus:bg-white focus:border-emerald-500 outline-none resize-none"></textarea>
+                            <button type="submit" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl transition-all active:scale-95">
+                                Simpan Catatan
+                            </button>
+                        </form>
                     </div>
 
-                    <form id="aset-form" onsubmit="handleAddAsset(event)" class="space-y-2.5 pt-1">
-                        <input type="text" id="aset-name" required placeholder="Nama aset (misal: Kas Tunai, Rekening Bank, Peralatan)" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-slate-800 focus:bg-white focus:border-emerald-500 outline-none">
-                        <div class="grid grid-cols-2 gap-2.5">
-                            <input type="text" id="aset-group" placeholder="Jenis (misal: Kas/Bank, Inventaris)" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-800 focus:bg-white focus:border-emerald-500 outline-none">
-                            <input type="number" id="aset-value" required min="0" placeholder="Nilai (Rp)" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 focus:bg-white focus:border-emerald-500 outline-none">
+                    <div id="note-list" class="space-y-2"></div>
+                </section>
+
+            </main>
+
+            <!-- Bottom Navigation Bar (Selalu Presisi di Tengah Container) -->
+            <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white border-t border-slate-100 py-2 px-2 grid grid-cols-5 items-end safe-bottom z-40 shadow-[0_-4px_16px_rgba(15,23,42,0.06)]">
+                <button type="button" id="nav-beranda" onclick="switchTab('beranda')" class="flex flex-col items-center justify-center gap-1 py-1 text-emerald-600">
+                    <i data-lucide="home" class="w-5 h-5"></i>
+                    <span class="text-[10px] font-bold leading-none">Beranda</span>
+                </button>
+                <button type="button" id="nav-laporan" onclick="switchTab('laporan')" class="flex flex-col items-center justify-center gap-1 py-1 text-slate-400 hover:text-slate-600">
+                    <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+                    <span class="text-[10px] font-medium leading-none">Laporan</span>
+                </button>
+                <button type="button" onclick="openModal('masuk')" class="flex flex-col items-center justify-center gap-1 py-1 text-slate-400 hover:text-slate-600">
+                    <div class="w-10 h-10 bg-emerald-600 text-white rounded-full flex items-center justify-center -mt-5 shadow-md shadow-emerald-600/25 active:scale-95 transition-all">
+                        <i data-lucide="plus" class="w-5 h-5"></i>
+                    </div>
+                    <span class="text-[9px] font-bold text-emerald-600 leading-none">Catat</span>
+                </button>
+                <button type="button" id="nav-aset" onclick="switchTab('aset')" class="flex flex-col items-center justify-center gap-1 py-1 text-slate-400 hover:text-slate-600">
+                    <i data-lucide="landmark" class="w-5 h-5"></i>
+                    <span class="text-[10px] font-medium leading-none">Aset</span>
+                </button>
+                <button type="button" id="nav-catatan" onclick="switchTab('catatan')" class="flex flex-col items-center justify-center gap-1 py-1 text-slate-400 hover:text-slate-600">
+                    <i data-lucide="notebook-pen" class="w-5 h-5"></i>
+                    <span class="text-[10px] font-medium leading-none">Catatan</span>
+                </button>
+            </nav>
+
+            <!-- Input Modal -->
+            <div id="tx-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-end justify-center p-0 transition-all duration-300">
+                <div class="bg-white w-full max-w-md rounded-t-2xl p-5 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <div id="modal-icon-container" class="w-8 h-8 rounded-lg flex items-center justify-center text-white">
+                                <i id="modal-icon" data-lucide="plus" class="w-5 h-5"></i>
+                            </div>
+                            <h3 id="modal-title" class="text-sm font-extrabold text-slate-800">Tambah Kas Masuk</h3>
                         </div>
-                        <button type="submit" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl transition-all active:scale-95">
-                            + Tambah Aset
+                        <button type="button" onclick="closeModal()" class="p-1.5 bg-slate-100 hover:bg-slate-200 rounded-full text-slate-500">
+                            <i data-lucide="x" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <form id="tx-form" onsubmit="handleFormSubmit(event)" class="space-y-3.5">
+                        <input type="hidden" id="form-type" value="masuk">
+                        
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-500 mb-1">JUMLAH (RP)</label>
+                            <div class="relative">
+                                <span class="absolute left-3.5 top-3 text-slate-400 text-sm font-bold">Rp</span>
+                                <input type="number" id="form-amount" required min="1" placeholder="0" class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-4 py-2.5 font-bold text-base text-slate-800 focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 outline-none">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-500 mb-1">KETERANGAN / NAMA TRANSAKSI</label>
+                            <input type="text" id="form-desc" required placeholder="Contoh: Iuran Rutin Anggota, Sewa Tenda, Perawatan Aset" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs text-slate-800 focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 outline-none">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-500 mb-1">KATEGORI</label>
+                                <select id="form-category" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs text-slate-800 focus:bg-white focus:border-emerald-500 outline-none font-medium"></select>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-500 mb-1">WAKTU</label>
+                                <input type="datetime-local" id="form-time" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-800 focus:bg-white focus:border-emerald-500 outline-none font-medium">
+                            </div>
+                        </div>
+
+                        <button type="submit" id="submit-btn" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-xl transition-all shadow-md active:scale-95">
+                            Simpan Transaksi
                         </button>
                     </form>
                 </div>
-
-                <div id="aset-list" class="space-y-2"></div>
-            </section>
-
-            <!-- TAB 4: CATATAN -->
-            <section id="view-catatan" class="hidden space-y-4">
-                <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm space-y-3">
-                    <div>
-                        <h2 class="text-sm font-extrabold text-slate-800">Catatan Kas</h2>
-                        <p class="text-[11px] text-slate-400">Simpan catatan penting, kesepakatan, atau pengingat</p>
-                    </div>
-
-                    <form id="note-form" onsubmit="handleAddNote(event)" class="space-y-2.5">
-                        <input type="text" id="note-title" required placeholder="Judul catatan..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs font-semibold text-slate-800 focus:bg-white focus:border-emerald-500 outline-none">
-                        <textarea id="note-body" rows="3" required placeholder="Tulis isi catatan di sini..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-slate-800 focus:bg-white focus:border-emerald-500 outline-none resize-none"></textarea>
-                        <button type="submit" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl transition-all active:scale-95">
-                            Simpan Catatan
-                        </button>
-                    </form>
-                </div>
-
-                <div id="note-list" class="space-y-2"></div>
-            </section>
-
-        </main>
-
-        <!-- Bottom Navigation Bar (Selalu Tetap Terlihat Saat Scroll) -->
-        <nav class="fixed bottom-0 left-0 right-0 mx-auto max-w-md bg-white border-t border-slate-100 py-2.5 px-3 flex justify-between items-center safe-bottom z-40 shadow-[0_-4px_16px_rgba(15,23,42,0.06)]">
-            <button id="nav-beranda" onclick="switchTab('beranda')" class="flex flex-col items-center gap-1 text-emerald-600 flex-1">
-                <i data-lucide="home" class="w-5 h-5"></i>
-                <span class="text-[10px] font-bold">Beranda</span>
-            </button>
-            <button id="nav-laporan" onclick="switchTab('laporan')" class="flex flex-col items-center gap-1 text-slate-400 hover:text-slate-600 flex-1">
-                <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
-                <span class="text-[10px] font-medium">Laporan</span>
-            </button>
-            <button onclick="openModal('masuk')" class="flex flex-col items-center gap-1 text-slate-400 hover:text-slate-600 flex-1">
-                <div class="w-10 h-10 bg-emerald-600 text-white rounded-full flex items-center justify-center -mt-6 shadow-md shadow-emerald-200 active:scale-95 transition-all">
-                    <i data-lucide="plus" class="w-5 h-5"></i>
-                </div>
-                <span class="text-[9px] font-bold text-emerald-600">Catat</span>
-            </button>
-            <button id="nav-aset" onclick="switchTab('aset')" class="flex flex-col items-center gap-1 text-slate-400 hover:text-slate-600 flex-1">
-                <i data-lucide="landmark" class="w-5 h-5"></i>
-                <span class="text-[10px] font-medium">Aset</span>
-            </button>
-            <button id="nav-catatan" onclick="switchTab('catatan')" class="flex flex-col items-center gap-1 text-slate-400 hover:text-slate-600 flex-1">
-                <i data-lucide="notebook-pen" class="w-5 h-5"></i>
-                <span class="text-[10px] font-medium">Catatan</span>
-            </button>
-        </nav>
-
-        <!-- Input Modal -->
-        <div id="tx-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-end justify-center p-0 transition-all duration-300">
-            <div class="bg-white w-full max-w-md rounded-t-2xl p-5 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
-                <div class="flex items-center justify-between">
-                    <div class="flex items-center gap-2">
-                        <div id="modal-icon-container" class="w-8 h-8 rounded-lg flex items-center justify-center text-white">
-                            <i id="modal-icon" data-lucide="plus" class="w-5 h-5"></i>
-                        </div>
-                        <h3 id="modal-title" class="text-sm font-extrabold text-slate-800">Tambah Kas Masuk</h3>
-                    </div>
-                    <button onclick="closeModal()" class="p-1.5 bg-slate-100 hover:bg-slate-200 rounded-full text-slate-500">
-                        <i data-lucide="x" class="w-4 h-4"></i>
-                    </button>
-                </div>
-
-                <form id="tx-form" onsubmit="handleFormSubmit(event)" class="space-y-3.5">
-                    <input type="hidden" id="form-type" value="masuk">
-                    
-                    <div>
-                        <label class="block text-[11px] font-bold text-slate-500 mb-1">JUMLAH (RP)</label>
-                        <div class="relative">
-                            <span class="absolute left-3.5 top-3 text-slate-400 text-sm font-bold">Rp</span>
-                            <input type="number" id="form-amount" required placeholder="0" class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-4 py-2.5 font-bold text-base text-slate-800 focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 outline-none">
-                        </div>
-                    </div>
-
-                    <div>
-                        <label class="block text-[11px] font-bold text-slate-500 mb-1">KETERANGAN / NAMA TRANSAKSI</label>
-                        <input type="text" id="form-desc" required placeholder="Contoh: Iuran Rutin Anggota, Sewa Tenda, Perawatan Aset" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs text-slate-800 focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 outline-none">
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-3">
-                        <div>
-                            <label class="block text-[11px] font-bold text-slate-500 mb-1">KATEGORI</label>
-                            <select id="form-category" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs text-slate-800 focus:bg-white focus:border-emerald-500 outline-none font-medium"></select>
-                        </div>
-                        <div>
-                            <label class="block text-[11px] font-bold text-slate-500 mb-1">WAKTU</label>
-                            <input type="datetime-local" id="form-time" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-800 focus:bg-white focus:border-emerald-500 outline-none font-medium">
-                        </div>
-                    </div>
-
-                    <button type="submit" id="submit-btn" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-xl transition-all shadow-md active:scale-95">
-                        Simpan Transaksi
-                    </button>
-                </form>
             </div>
-        </div>
 
+        </div>
     </div>
 
     <script>
@@ -518,12 +528,30 @@
             { id: 201, title: 'Jadwal Setoran Kas', body: 'Rekap kas rutin setiap hari Jumat sore sebelum tutup buku mingguan.', updatedAt: '2026-12-14T08:00' }
         ];
 
-        let transactions = JSON.parse(localStorage.getItem('kaskita_tx')) || defaultTransactions;
-        let assets = JSON.parse(localStorage.getItem('kaskita_assets')) || defaultAssets;
-        let notes = JSON.parse(localStorage.getItem('kaskita_notes')) || defaultNotes;
+        function normalizeList(raw, fallback) {
+            if (!raw) return fallback;
+            const arr = Array.isArray(raw) ? raw : (typeof raw === 'object' ? Object.values(raw) : []);
+            return arr.filter(Boolean);
+        }
+
+        function normalizeTransactions(raw) {
+            return normalizeList(raw, defaultTransactions).map((item, idx) => ({
+                ...item,
+                id: item.id ?? (Date.now() + idx),
+                type: item.type === 'keluar' ? 'keluar' : 'masuk',
+                amount: Number(item.amount) || 0,
+                desc: String(item.desc || ''),
+                category: String(item.category || 'lain-lain'),
+                time: item.time || new Date().toISOString().slice(0, 16)
+            }));
+        }
+
+        let transactions = normalizeTransactions(JSON.parse(localStorage.getItem('kaskita_tx') || 'null'));
+        let assets = normalizeList(JSON.parse(localStorage.getItem('kaskita_assets') || 'null'), defaultAssets);
+        let notes = normalizeList(JSON.parse(localStorage.getItem('kaskita_notes') || 'null'), defaultNotes);
         let activeTab = 'beranda';
         let reportMode = '30d';
-        let chartPeriod = 'hari'; // 'hari' | 'minggu' | 'bulan' | 'tahun'
+        let chartPeriod = 'hari';
         let chartInstance = null;
         let splashDismissed = false;
 
@@ -562,15 +590,79 @@
         document.addEventListener('DOMContentLoaded', () => {
             lucide.createIcons();
             updateCurrentDate();
+            renderNextArisanSchedule();
             refreshAllUI();
             initChart();
             initRealtimeSync();
 
-            // Tutup splash screen otomatis setelah 1.6 detik (atau segera setelah data Firebase tersambung)
             setTimeout(hideSplashScreen, 1600);
         });
 
+        // Malam Minggu ke-2 = hari Sabtu malam sebelum hari Minggu ke-2 di bulan tersebut
+        function getSecondSundayNightOfMonth(year, monthIndex) {
+            const firstDay = new Date(year, monthIndex, 1);
+            const firstDayOfWeek = firstDay.getDay(); // 0 = Minggu
+            const offsetToFirstSunday = (7 - firstDayOfWeek) % 7;
+            const secondSundayDay = 1 + offsetToFirstSunday + 7;
+            const saturdayBeforeSecondSundayDay = secondSundayDay - 1;
+            return new Date(year, monthIndex, saturdayBeforeSecondSundayDay, 19, 30, 0, 0);
+        }
+
+        function getNextArisanEvent(now = new Date()) {
+            const year = now.getFullYear();
+            const month = now.getMonth();
+            const candidateThisMonth = getSecondSundayNightOfMonth(year, month);
+
+            const endOfCandidateNight = new Date(
+                candidateThisMonth.getFullYear(),
+                candidateThisMonth.getMonth(),
+                candidateThisMonth.getDate(),
+                23, 59, 59, 999
+            );
+
+            if (now <= endOfCandidateNight) {
+                return candidateThisMonth;
+            }
+
+            const nextMonthDate = new Date(year, month + 1, 1);
+            return getSecondSundayNightOfMonth(nextMonthDate.getFullYear(), nextMonthDate.getMonth());
+        }
+
+        function renderNextArisanSchedule() {
+            const dateEl = document.getElementById('next-arisan-date');
+            const noteEl = document.getElementById('next-arisan-note');
+            const badgeEl = document.getElementById('next-arisan-countdown');
+            if (!dateEl || !noteEl || !badgeEl) return;
+
+            const now = new Date();
+            const nextEvent = getNextArisanEvent(now);
+
+            const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+            const fullMonths = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+
+            dateEl.textContent = `${days[nextEvent.getDay()]}, ${nextEvent.getDate()} ${months[nextEvent.getMonth()]} ${nextEvent.getFullYear()}`;
+            noteEl.textContent = `Sabtu Malam • Malam Minggu ke-2 (${fullMonths[nextEvent.getMonth()]}) • 19.30 WIB`;
+
+            const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+            const startOfEventDay = new Date(nextEvent.getFullYear(), nextEvent.getMonth(), nextEvent.getDate());
+            const diffDays = Math.round((startOfEventDay - startOfToday) / (1000 * 60 * 60 * 24));
+
+            if (diffDays <= 0) {
+                badgeEl.textContent = 'Malam Ini';
+                badgeEl.className = 'text-[10px] font-extrabold bg-amber-500 text-white px-2.5 py-1 rounded-full shrink-0 whitespace-nowrap';
+            } else if (diffDays === 1) {
+                badgeEl.textContent = 'Besok Malam';
+                badgeEl.className = 'text-[10px] font-extrabold bg-emerald-600 text-white px-2.5 py-1 rounded-full shrink-0 whitespace-nowrap';
+            } else {
+                badgeEl.textContent = `${diffDays} Hari lagi`;
+                badgeEl.className = 'text-[10px] font-extrabold bg-emerald-600 text-white px-2.5 py-1 rounded-full shrink-0 whitespace-nowrap';
+            }
+        }
+
         function refreshAllUI() {
+            updateCurrentDate();
+            renderNextArisanSchedule();
             updateDashboard();
             renderTransactions();
             populateReportMonthOptions();
@@ -587,11 +679,11 @@
                 const connected = snap.val() === true;
                 if (statusEl) {
                     statusEl.className = connected
-                        ? 'text-[10px] font-medium text-emerald-600 flex items-center gap-1'
-                        : 'text-[10px] font-medium text-amber-600 flex items-center gap-1';
+                        ? 'text-[10px] font-medium text-emerald-600 flex items-center gap-1 truncate mt-0.5'
+                        : 'text-[10px] font-medium text-amber-600 flex items-center gap-1 truncate mt-0.5';
                     statusEl.innerHTML = connected
-                        ? '<span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping inline-block"></span> Real-Time Sync Terhubung'
-                        : '<span class="w-2 h-2 rounded-full bg-amber-400 inline-block"></span> Offline / Menyambung...';
+                        ? '<span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping inline-block shrink-0"></span> Real-Time Sync Terhubung'
+                        : '<span class="w-2 h-2 rounded-full bg-amber-400 inline-block shrink-0"></span> Offline / Menyambung...';
                 }
             });
 
@@ -610,16 +702,16 @@
                     return;
                 }
 
-                if (Array.isArray(remote.transactions)) {
-                    transactions = remote.transactions;
+                if (remote.transactions !== undefined && remote.transactions !== null) {
+                    transactions = normalizeTransactions(remote.transactions);
                     localStorage.setItem('kaskita_tx', JSON.stringify(transactions));
                 }
-                if (Array.isArray(remote.assets)) {
-                    assets = remote.assets;
+                if (remote.assets !== undefined && remote.assets !== null) {
+                    assets = normalizeList(remote.assets, []);
                     localStorage.setItem('kaskita_assets', JSON.stringify(assets));
                 }
-                if (Array.isArray(remote.notes)) {
-                    notes = remote.notes;
+                if (remote.notes !== undefined && remote.notes !== null) {
+                    notes = normalizeList(remote.notes, []);
                     localStorage.setItem('kaskita_notes', JSON.stringify(notes));
                 }
 
@@ -663,6 +755,9 @@
                 }
             });
 
+            if (tabName === 'beranda') {
+                renderNextArisanSchedule();
+            }
             if (tabName === 'laporan') {
                 populateReportMonthOptions();
                 renderReport();
@@ -691,11 +786,11 @@
             renderReport();
         }
 
-        function populateReportMonthOptions() {
+        function populateReportMonthOptions(preferredKey = null) {
             const selectEl = document.getElementById('report-month-select');
             if (!selectEl) return;
 
-            const previousValue = selectEl.value;
+            const previousValue = preferredKey || selectEl.value;
             const monthNames = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
             const keysSet = new Set();
 
@@ -738,14 +833,26 @@
         }
 
         function formatRupiah(num) {
-            return new Intl.NumberFormat('id-ID').format(num);
+            return new Intl.NumberFormat('id-ID').format(Number(num) || 0);
+        }
+
+        function getOverallCashBalance() {
+            let totalMasuk = 0;
+            let totalKeluar = 0;
+            transactions.forEach(t => {
+                const amt = Number(t.amount) || 0;
+                if (t.type === 'masuk') totalMasuk += amt;
+                else totalKeluar += amt;
+            });
+            return totalMasuk - totalKeluar;
         }
 
         function updateDashboard() {
             let totalMasuk = 0, totalKeluar = 0;
             transactions.forEach(t => {
-                if (t.type === 'masuk') totalMasuk += t.amount;
-                else totalKeluar += t.amount;
+                const amt = Number(t.amount) || 0;
+                if (t.type === 'masuk') totalMasuk += amt;
+                else totalKeluar += amt;
             });
             document.getElementById('total-saldo').textContent = formatRupiah(totalMasuk - totalKeluar);
             document.getElementById('total-masuk').textContent = `Rp ${formatRupiah(totalMasuk)}`;
@@ -790,7 +897,7 @@
 
                 filteredTx = transactions.filter(t => {
                     const d = new Date(t.time);
-                    return !isNaN(d.getTime()) && d >= oneMonthAgo && d <= now;
+                    return !isNaN(d.getTime()) && d >= oneMonthAgo;
                 }).sort((a, b) => new Date(b.time) - new Date(a.time));
 
                 headingText = 'Laporan 1 Bulan Terakhir';
@@ -804,8 +911,9 @@
             let danaMasuk = 0;
             let danaKeluar = 0;
             filteredTx.forEach(t => {
-                if (t.type === 'masuk') danaMasuk += t.amount;
-                else danaKeluar += t.amount;
+                const amt = Number(t.amount) || 0;
+                if (t.type === 'masuk') danaMasuk += amt;
+                else danaKeluar += amt;
             });
 
             return {
@@ -818,7 +926,8 @@
                 listTitleText,
                 danaMasuk,
                 danaKeluar,
-                sisaSaldo: danaMasuk - danaKeluar
+                sisaSaldo: danaMasuk - danaKeluar,
+                overallSaldo: getOverallCashBalance()
             };
         }
 
@@ -833,7 +942,8 @@
                 listTitleText,
                 danaMasuk,
                 danaKeluar,
-                sisaSaldo
+                sisaSaldo,
+                overallSaldo
             } = getReportDataset();
 
             document.getElementById('report-heading').textContent = headingText;
@@ -845,6 +955,8 @@
             document.getElementById('report-list-title').innerHTML = `<i data-lucide="file-spreadsheet" class="w-4 h-4 text-emerald-600"></i> ${listTitleText}`;
 
             document.getElementById('report-sisa-saldo').textContent = formatRupiah(sisaSaldo);
+            const overallEl = document.getElementById('report-overall-saldo');
+            if (overallEl) overallEl.textContent = `Rp ${formatRupiah(overallSaldo)}`;
             document.getElementById('report-dana-masuk').textContent = `Rp ${formatRupiah(danaMasuk)}`;
             document.getElementById('report-dana-keluar').textContent = `Rp ${formatRupiah(danaKeluar)}`;
             document.getElementById('report-tx-summary').textContent = `${filteredTx.length} transaksi tercatat pada periode ini`;
@@ -884,7 +996,8 @@
                 periodText,
                 danaMasuk,
                 danaKeluar,
-                sisaSaldo
+                sisaSaldo,
+                overallSaldo
             } = getReportDataset();
 
             let message = `*${headingText.toUpperCase()}*\n`;
@@ -892,7 +1005,8 @@
             message += `────────────────────\n`;
             message += `🟢 Dana Masuk : Rp ${formatRupiah(danaMasuk)}\n`;
             message += `🔴 Dana Keluar: Rp ${formatRupiah(danaKeluar)}\n`;
-            message += `💰 *Sisa Saldo : Rp ${formatRupiah(sisaSaldo)}*\n`;
+            message += `💰 *Sisa Saldo Periode : Rp ${formatRupiah(sisaSaldo)}*\n`;
+            message += `🏦 *Sisa Saldo Keseluruhan: Rp ${formatRupiah(overallSaldo)}*\n`;
             message += `Total Transaksi: ${filteredTx.length}\n`;
 
             if (filteredTx.length > 0) {
@@ -922,7 +1036,7 @@
             const listEl = document.getElementById('aset-list');
             const totalEl = document.getElementById('total-aset-nilai');
             let totalVal = 0;
-            assets.forEach(a => totalVal += a.value);
+            assets.forEach(a => totalVal += (Number(a.value) || 0));
             totalEl.textContent = `Rp ${formatRupiah(totalVal)}`;
 
             listEl.innerHTML = '';
@@ -946,7 +1060,7 @@
                     </div>
                     <div class="flex items-center gap-2">
                         <span class="text-xs font-extrabold text-slate-800">Rp ${formatRupiah(a.value)}</span>
-                        <button onclick="deleteAsset(${a.id})" class="p-1 text-slate-300 hover:text-rose-500 rounded">
+                        <button type="button" onclick="deleteAsset(${a.id})" class="p-1 text-slate-300 hover:text-rose-500 rounded">
                             <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                         </button>
                     </div>`;
@@ -991,7 +1105,7 @@
                 card.innerHTML = `
                     <div class="flex items-start justify-between gap-2">
                         <h5 class="text-xs font-bold text-slate-800">${n.title}</h5>
-                        <button onclick="deleteNote(${n.id})" class="p-1 text-slate-300 hover:text-rose-500 rounded shrink-0">
+                        <button type="button" onclick="deleteNote(${n.id})" class="p-1 text-slate-300 hover:text-rose-500 rounded shrink-0">
                             <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                         </button>
                     </div>
@@ -1071,7 +1185,7 @@
                         <span class="text-xs font-extrabold ${isMasuk ? 'text-emerald-600' : 'text-rose-600'}">
                             ${isMasuk ? '+' : '-'} Rp ${formatRupiah(t.amount)}
                         </span>
-                        <button onclick="deleteTransaction(${t.id})" class="p-1 text-slate-300 hover:text-rose-500 rounded">
+                        <button type="button" onclick="deleteTransaction(${t.id})" class="p-1 text-slate-300 hover:text-rose-500 rounded">
                             <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                         </button>
                     </div>`;
@@ -1137,14 +1251,21 @@
         function handleFormSubmit(e) {
             e.preventDefault();
             const type = document.getElementById('form-type').value;
-            const amount = parseInt(document.getElementById('form-amount').value);
-            const desc = document.getElementById('form-desc').value;
+            const amount = parseInt(document.getElementById('form-amount').value, 10);
+            const desc = document.getElementById('form-desc').value.trim();
             const category = document.getElementById('form-category').value;
             const time = document.getElementById('form-time').value;
 
             if (isNaN(amount) || amount <= 0 || !desc) return;
 
             transactions.push({ id: Date.now(), type, desc, amount, category, time });
+
+            const d = new Date(time);
+            if (!isNaN(d.getTime())) {
+                const txMonthKey = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+                populateReportMonthOptions(txMonthKey);
+            }
+
             refreshAllUI();
             saveData();
             closeModal();
@@ -1153,8 +1274,8 @@
 
         function showToast(message) {
             const toast = document.createElement('div');
-            toast.className = 'fixed top-4 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg z-50 flex items-center gap-2 animate-bounce';
-            toast.innerHTML = `<i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i> ${message}`;
+            toast.className = 'fixed top-4 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg z-[110] flex items-center gap-2 whitespace-nowrap';
+            toast.innerHTML = `<i data-lucide="check-circle" class="w-4 h-4 text-emerald-400 shrink-0"></i><span>${message}</span>`;
             document.body.appendChild(toast);
             lucide.createIcons();
             setTimeout(() => toast.remove(), 2500);
@@ -1255,7 +1376,7 @@
                     if (!isNaN(d.getTime())) {
                         const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
                         if (dMap[key] !== undefined) {
-                            dMap[key][t.type] += t.amount;
+                            dMap[key][t.type] += (Number(t.amount) || 0);
                         }
                     }
                 });
@@ -1279,7 +1400,7 @@
                     if (!isNaN(d.getTime())) {
                         for (const b of buckets) {
                             if (d >= b.start && d <= b.end) {
-                                b[t.type] += t.amount;
+                                b[t.type] += (Number(t.amount) || 0);
                                 break;
                             }
                         }
@@ -1308,7 +1429,7 @@
                     if (!isNaN(d.getTime())) {
                         const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
                         if (mMap[key] !== undefined) {
-                            mMap[key][t.type] += t.amount;
+                            mMap[key][t.type] += (Number(t.amount) || 0);
                         }
                     }
                 });
@@ -1334,7 +1455,7 @@
                     if (!isNaN(d.getTime())) {
                         const y = d.getFullYear();
                         if (yMap[y] !== undefined) {
-                            yMap[y][t.type] += t.amount;
+                            yMap[y][t.type] += (Number(t.amount) || 0);
                         }
                     }
                 });
@@ -1352,3 +1473,4 @@
     </script>
 </body>
 </html>
+```[cite: 1]
