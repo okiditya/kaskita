@@ -4,17 +4,90 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>KasKita - Pencatatan Kas Real-Time</title>
-    <!-- Ikon untuk Tab Browser (Inline SVG Data URI agar selalu tampil) -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2310b981'/%3E%3Cstop offset='100%25' stop-color='%23047857'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M18 22h28a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V26a4 4 0 0 1 4-4zm24 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4z' fill='%23fff'/%3E%3C/svg%3E">
-    <!-- Ikon Shortcut khusus iPhone / iPad (iOS) -->
-    <link rel="apple-touch-icon" sizes="180x180" href="icon.png">
+
+    <!-- Ikon untuk Tab Browser -->
+    <link id="favicon-svg" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2310b981'/%3E%3Cstop offset='100%25' stop-color='%23047857'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M18 22h28a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V26a4 4 0 0 1 4-4zm24 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4z' fill='%23fff'/%3E%3C/svg%3E">
+    <link id="favicon-png" rel="icon" type="image/png" sizes="192x192">
+    <link id="apple-icon" rel="apple-touch-icon" sizes="180x180">
+
+    <!-- Meta iOS & Android Chrome -->
+    <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="Kas Kita">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-
-    <!-- Manifest khusus Android & Chrome -->
-    <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#059669">
+
+    <!-- Manifest Dinamis untuk Shortcut Chrome -->
+    <link id="dynamic-manifest" rel="manifest" href="manifest.json">
+    <script>
+      (function () {
+        function createIconDataURL(size) {
+          const canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+
+          // Background gradient hijau emerald
+          const grad = ctx.createLinearGradient(0, 0, size, size);
+          grad.addColorStop(0, '#10b981');
+          grad.addColorStop(1, '#047857');
+          const r = size * 0.22;
+          ctx.beginPath();
+          ctx.roundRect(0, 0, size, size, r);
+          ctx.fillStyle = grad;
+          ctx.fill();
+
+          // Aksen lingkaran halus
+          ctx.beginPath();
+          ctx.arc(size * 0.85, size * 0.15, size * 0.25, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(255,255,255,0.12)';
+          ctx.fill();
+
+          // Ikon dompet (putih)
+          const s = size / 64;
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.roundRect(14 * s, 21 * s, 36 * s, 24 * s, 4 * s);
+          ctx.fill();
+
+          // Pengait/kancing dompet
+          ctx.fillStyle = '#059669';
+          ctx.beginPath();
+          ctx.roundRect(35 * s, 30 * s, 15 * s, 6 * s, 3 * s);
+          ctx.fill();
+
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(41 * s, 33 * s, 1.8 * s, 0, Math.PI * 2);
+          ctx.fill();
+
+          return canvas.toDataURL('image/png');
+        }
+
+        const icon192 = createIconDataURL(192);
+        const icon512 = createIconDataURL(512);
+
+        document.getElementById('favicon-png').href = icon192;
+        document.getElementById('apple-icon').href = icon192;
+
+        const manifest = {
+          name: 'KasKita - Pencatatan Kas Real-Time',
+          short_name: 'Kas Kita',
+          start_url: location.href,
+          display: 'standalone',
+          background_color: '#064e3b',
+          theme_color: '#059669',
+          icons: [
+            { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+            { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+          ]
+        };
+
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+        document.getElementById('dynamic-manifest').href = URL.createObjectURL(blob);
+      })();
+    </script>
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Font -->
@@ -1473,4 +1546,6 @@
     </script>
 </body>
 </html>
-```[cite: 1]
+```[cite: 2]
+
+Setelah disimpan dan diunggah ulang, hapus shortcut lama di Chrome/HP lalu buka ulang halamannya, *refresh* sekali, dan buat ulang shortcut-nya.
